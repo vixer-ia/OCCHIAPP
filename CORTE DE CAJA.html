@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-protected>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OcchiApp | Corte de caja</title>
+  <link rel="stylesheet" href="Style_Cc.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="left">
+        <a class="back" href="FINANZAS.html" aria-label="Regresar">
+          <img src="IMAGENES/FLECHA.png" alt="" width="28" height="28">
+        </a>
+        <h1 class="title">Corte de caja</h1>
+      </div>
+      <img class="logo" src="IMAGENES/LOGO.png" alt="OcchiApp">
+    </header>
+
+    <section class="filters-card" aria-label="Periodo del corte">
+      <div class="filter-field">
+        <label for="fechaInicio">Fecha inicial</label>
+        <input id="fechaInicio" type="date">
+      </div>
+      <div class="filter-field">
+        <label for="fechaFin">Fecha final</label>
+        <input id="fechaFin" type="date">
+      </div>
+      <button id="actualizarCorte" class="btn" type="button">Actualizar</button>
+    </section>
+
+    <main class="layout">
+      <section class="main-col">
+        <section class="summary-grid" aria-label="Resumen del corte">
+          <article class="metric-card total">
+            <span>Total cobrado</span>
+            <strong id="totalCobrado">$ 0.00</strong>
+          </article>
+          <article class="metric-card">
+            <span>Efectivo sistema</span>
+            <strong id="efectivoSistema">$ 0.00</strong>
+          </article>
+          <article class="metric-card">
+            <span>Transferencia</span>
+            <strong id="transferenciaTotal">$ 0.00</strong>
+          </article>
+          <article class="metric-card">
+            <span>Tarjeta débito</span>
+            <strong id="tarjetaDebito">$ 0.00</strong>
+          </article>
+          <article class="metric-card">
+            <span>Tarjeta crédito</span>
+            <strong id="tarjetaCredito">$ 0.00</strong>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <h2>Detalle de pagos</h2>
+            <span id="pagosCount" class="count-pill">0 pagos</span>
+          </div>
+          <div class="table-card payments-table">
+            <div class="thead">
+              <div>Fecha</div>
+              <div>Paciente</div>
+              <div>Folio</div>
+              <div>Método</div>
+              <div>Referencia</div>
+              <div class="right">Monto</div>
+            </div>
+            <div id="pagosBody"></div>
+          </div>
+        </section>
+
+      </section>
+
+      <aside class="side-col">
+        <section class="card chart-card" aria-label="Ingresos por método">
+          <div class="section-head">
+            <h2>Ingresos por método</h2>
+            <span id="chartTotal" class="count-pill">$ 0.00</span>
+          </div>
+          <canvas id="metodosChart" width="320" height="240" aria-label="Gráfica de ingresos"></canvas>
+          <div id="chartLegend" class="chart-legend"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>&copy; 2025 VIXERIA</footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="JS_FIREBASE_CONFIG.js"></script>
+  <script src="JS_FIREBASE.js"></script>
+  <script src="JS_CC.js"></script>
+  <script src="JS_AUTH.js"></script>
+</body>
+</html>

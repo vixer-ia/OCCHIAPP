@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-protected>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OcchiApp | Expedientes</title>
+  <link rel="stylesheet" href="Style_Ex.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <div class="left">
+        <a href="PANTALLA_PRINCIPAL.html" title="Regresar" class="back">
+          <img src="IMAGENES/FLECHA.png" alt="Volver" width="28" height="28">
+        </a>
+        <h1 class="title">Expedientes</h1>
+      </div>
+      <img src="IMAGENES/LOGO.png" alt="OcchiApp" class="logo" />
+    </header>
+
+    <!-- Tarjeta con tabla -->
+    <main>
+      <section class="table-card">
+        <div class="table-toolbar">
+          <h2 id="tituloTabla">Lista de expedientes</h2>
+          <!-- Botón de agregar (lleva al formulario) -->
+          <a class="btn-occhi" href="FORM_HC.html">+ Nuevo</a>
+        </div>
+
+        <div class="filters-card" aria-label="Filtros de expedientes">
+          <div class="filter-field search-field">
+            <label for="exSearch">Buscar</label>
+            <input id="exSearch" type="search" placeholder="Nombre o ID del paciente" autocomplete="off">
+          </div>
+          <div class="filter-field">
+            <label for="exGenero">Genero</label>
+            <select id="exGenero">
+              <option value="">Todos</option>
+              <option value="masculino">Masculino</option>
+              <option value="femenino">Femenino</option>
+              <option value="otro">Otro / no indicado</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="exSort">Ordenar por</label>
+            <select id="exSort">
+              <option value="nombre-asc">Nombre A-Z</option>
+              <option value="nombre-desc">Nombre Z-A</option>
+              <option value="id-asc">ID A-Z</option>
+              <option value="id-desc">ID Z-A</option>
+              <option value="edad-asc">Edad menor a mayor</option>
+              <option value="edad-desc">Edad mayor a menor</option>
+            </select>
+          </div>
+          <button id="exClear" class="btn-filter" type="button">Limpiar</button>
+          <span id="exCount" class="result-count">0 expedientes</span>
+        </div>
+
+        <table aria-describedby="tituloTabla">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Género</th>
+              <th scope="col">Edad</th>
+              <th scope="col" class="right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="expedientesBody">
+            <!-- Aquí se pintan las filas desde JS_Ex.js -->
+          </tbody>
+        </table>
+        <div class="pager" aria-label="Paginacion de expedientes">
+          <label class="pager-size" for="exPageSize">
+            Mostrar
+            <select id="exPageSize">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <span id="exPageRange" class="pager-range">0 de 0</span>
+          <button id="exPrevPage" class="pager-btn" type="button" aria-label="Pagina anterior">‹</button>
+          <button id="exNextPage" class="pager-btn" type="button" aria-label="Pagina siguiente">›</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2025 VIXERIA</footer>
+  </div>
+
+  <!-- Botón flotante Agregar paciente -->
+  <a href="FORM_HC.html" class="fab" title="Agregar paciente">+</a>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="JS_FIREBASE_CONFIG.js"></script>
+  <script src="JS_FIREBASE.js"></script>
+
+  <script src="JS_EX.js"></script>
+  <script src="JS_AUTH.js"></script>
+</body>
+</html>
+
+

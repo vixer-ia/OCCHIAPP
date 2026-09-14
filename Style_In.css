@@ -1,0 +1,219 @@
+:root{
+  --borde:#111;
+  --bg:#f1f1f3;
+  --card:#ffffff;
+  --ink:#111;
+  --muted:#60646c;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg);
+  font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+}
+
+/* --------- Layout --------- */
+.wrap{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 18px 100px;
+}
+
+/* --------- Header --------- */
+header{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:18px;
+}
+.left{ display:flex; align-items:center; gap:12px; }
+.back{
+  width:44px; height:44px; border:3px solid var(--borde);
+  border-radius:10px; display:grid; place-items:center;
+  background:#fff; text-decoration:none; color:var(--ink);
+}
+.title{ font-size:44px; font-weight:900; margin:0; }
+.logo{ height:48px; width:auto; }
+
+/* --------- Botones estilo OcchiApp --------- */
+.btn-occhi{
+  border:3px solid var(--borde);
+  background:#fff; color:var(--ink);
+  padding:8px 14px; border-radius:12px; font-weight:900;
+  cursor:pointer; transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-occhi:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.14); }
+
+.btn-occhi-sec{
+  border:3px solid var(--borde);
+  background:transparent; color:var(--ink);
+  padding:8px 14px; border-radius:12px; font-weight:800; cursor:pointer;
+}
+
+/* variantes pequeñas */
+.btn-sm{ padding:6px 10px; border-radius:10px; font-size:.95rem; }
+.btn-danger-occhi{
+  border:3px solid #8a0f0f; color:#8a0f0f; background:#fff;
+  padding:8px 14px; border-radius:12px; font-weight:900; cursor:pointer;
+}
+.btn-danger-occhi.btn-sm{ padding:6px 10px; border-radius:10px; font-size:.95rem; }
+
+/* --------- Tarjeta tabla --------- */
+.table-card{
+  background: var(--card);
+  border: 3px solid var(--borde);
+  border-radius: 16px; padding: 14px;
+}
+.table-h{
+  display:flex; align-items:center; justify-content:flex-start;
+  margin-bottom:10px; gap:10px;
+}
+.table-title{ font-size:28px; font-weight:900; margin:0; }
+.search-sort{
+  display:grid;
+  grid-template-columns:minmax(240px,1fr) minmax(170px,.45fr) auto;
+  gap:10px;
+  align-items:center;
+  margin:4px 0 12px;
+  padding:10px;
+  border:2px solid var(--borde);
+  border-radius:12px;
+  background:#f7f8fb;
+}
+.search-sort .form-control,
+.search-sort .form-select,
+.search-sort .btn{
+  min-height:40px;
+}
+.search-sort .btn{
+  font-weight:900;
+  border:2px solid var(--borde);
+  border-radius:10px;
+  white-space:nowrap;
+}
+
+/* Cabecera y filas (incluye columna Acciones) */
+.grid-head, .grid-row{
+  display:grid;
+  grid-template-columns: 160px 1fr 160px 160px 140px 160px; /* + Acciones */
+  gap:10px; align-items:center;
+}
+.grid-head{
+  border:3px solid var(--borde); border-radius:10px; padding:10px; margin-bottom:8px;
+  font-weight:900; background:#fff;
+}
+.grid-row{
+  background:#fff; border:1px solid #ddd; border-radius:8px;
+  padding:10px; margin-bottom:6px;
+}
+.grid-row:nth-child(odd){ background:#fafafa; }
+.empty-row{
+  grid-template-columns:1fr;
+  color:var(--muted);
+  font-weight:900;
+}
+
+.right{ text-align:right; }
+.muted{ color:var(--muted); }
+
+/* badge línea */
+.tag{
+  display:inline-block;
+  padding:4px 10px;
+  border:2px solid var(--borde);
+  border-radius:999px;
+  background:#fff;
+  color:var(--ink);
+  font-weight:700;
+}
+
+
+/* Acciones por fila */
+.row-actions{
+  display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;
+}
+
+.pager{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding-top:12px;
+  color:var(--muted);
+  font-weight:900;
+}
+.pager-size{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  white-space:nowrap;
+}
+.pager-size select{
+  height:36px;
+  border:2px solid #d9dde5;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  padding:0 8px;
+  font:800 14px Arial, sans-serif;
+}
+.pager-range{
+  min-width:96px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.pager-btn{
+  width:36px;
+  height:36px;
+  border:none;
+  border-radius:50%;
+  background:#fff;
+  color:var(--ink);
+  font-size:30px;
+  line-height:1;
+  font-weight:900;
+  cursor:pointer;
+}
+.pager-btn:hover:not(:disabled){
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  transform:translateY(-1px);
+}
+.pager-btn:disabled{
+  color:#c7ccd5;
+  cursor:not-allowed;
+}
+
+/* --------- FAB “+” --------- */
+.fab{
+  position: fixed; right: 24px; bottom: 24px;
+  width: 68px; height: 68px; border-radius: 50%;
+  background: #fff;
+  border:3px solid var(--borde);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; color:var(--ink);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+  transition: transform .1s ease;
+}
+.fab:hover{ transform: translateY(-2px); }
+.fab svg{ width:28px; height:28px; }
+
+/* --------- Formulario (en offcanvas) --------- */
+.form-stack .form-label{ font-weight:900; }
+.form-control, .form-select, textarea{
+  border:2px solid var(--borde);
+  border-radius:10px; background:#fff;
+}
+
+/* --------- Responsive --------- */
+@media (max-width:960px){
+  .title{ font-size:38px; }
+  .grid-head, .grid-row{
+    grid-template-columns: 140px 1fr 140px 120px 110px 150px;
+  }
+}
+@media (max-width:620px){
+  .search-sort{ grid-template-columns:1fr; }
+  .grid-head, .grid-row{
+    grid-template-columns: 1fr 120px 100px 150px; /* Modelo | Precio | Cantidad | Acciones */
+  }
+  .hide-sm{ display:none; } /* oculta ID y Línea */
+}

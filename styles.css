@@ -1,0 +1,192 @@
+:root{
+  --borde:#111;
+  --bg:#f1f1f3;
+  --card:#ffffff;
+  --ink:#111;
+  --muted:#6c6560;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin: 0; background:var(--bg);
+  font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+}
+
+/* ---- Layout ---- */
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:16px 18px 80px;
+}
+
+/* ---- Header ---- */
+header{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:18px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+}
+.logo{ height:48px; width:auto; }
+.profile{
+  width:44px; height:44px; border:3px solid var(--borde);
+  border-radius:10px; display:grid; place-items:center;
+  background:#fff;
+}
+.profile img{ width:28px; height:28px; }
+
+/* ---- Bienvenida ---- */
+.card{
+  background:var(--card);
+  border:3px solid var(--borde);
+  border-radius:16px;
+  padding:16px;
+}
+.welcome{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:18px;
+}
+.welcome h2{ margin:0; font-size:22px; font-weight:900; }
+.welcome h1{ margin:4px 0 0; font-size:40px; font-weight:900; letter-spacing:.3px; }
+
+/* ---- Grid de módulos ---- */
+.modules{
+  display:grid; grid-template-columns: repeat(4, 1fr);
+  gap:14px; margin-bottom:20px;
+}
+.tile{
+  background:#fff; border:3px solid var(--borde);
+  border-radius:16px; padding:8px; display:block;
+  transition:transform .08s ease;
+}
+.tile:hover{ transform:translateY(-2px); }
+.tile img{ width:100%; height:auto; display:block; }
+
+/* ---- Calendario (lista) ---- */
+.calendar.card{ padding:14px; }
+.calendar h3{
+  margin:0 0 8px; text-align:left; font-size:24px; font-weight:900;
+}
+.list{
+  display:flex; flex-direction:column; gap:6px;
+}
+.item{
+  display:flex; justify-content:space-between; align-items:center;
+  background:#fff; border:1px solid #ddd; border-radius:10px;
+  padding:10px 12px;
+}
+.item .name{ font-weight:700; }
+.item .date{ color:var(--muted); font-weight:600; }
+.pending-sale-head{
+  display:grid;
+  grid-template-columns:minmax(160px,1.3fr) minmax(130px,.9fr) minmax(120px,.8fr) minmax(150px,1fr);
+  gap:12px;
+  padding:0 12px 6px;
+  border-bottom:2px solid var(--borde);
+  font-weight:900;
+}
+.pending-sale-row{
+  display:grid;
+  grid-template-columns:minmax(160px,1.3fr) minmax(130px,.9fr) minmax(120px,.8fr) minmax(150px,1fr);
+  gap:12px;
+  align-items:center;
+}
+.pending-sale-row .folio-link{
+  color:var(--ink);
+  font-weight:900;
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+.pending-status{
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-weight:900;
+}
+.status-part{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.status-dot{
+  width:14px;
+  height:14px;
+  border:2px solid var(--borde);
+  border-radius:50%;
+  background:#fff;
+  box-shadow:inset 0 0 0 3px #fff;
+}
+.status-dot.is-on{
+  background:#16a34a;
+}
+
+/* ---- Footer ---- */
+footer{
+  margin-top:18px; text-align:center; color:var(--muted); font-weight:700;
+}
+
+/* ---- Responsive ---- */
+@media (max-width:960px){
+  .modules{ grid-template-columns: repeat(2,1fr); }
+  .welcome h1{ font-size:34px; }
+}
+@media (max-width:560px){
+  .modules{ grid-template-columns:1fr; }
+  .welcome{ flex-direction:column; align-items:flex-start; }
+  .pending-sale-head{
+    display:none;
+  }
+  .pending-sale-row{
+    grid-template-columns:1fr;
+    align-items:start;
+  }
+  .pending-status{
+    justify-content:flex-start;
+  }
+}
+
+/* ====== Estilo OcchiApp para el Offcanvas de perfil ====== */
+.offcanvas-occhi{
+  border-left: 3px solid var(--borde);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.offcanvas-occhi .offcanvas-header{
+  border-bottom: 3px solid var(--borde);
+}
+
+.offcanvas-occhi .offcanvas-title{
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.perfil-card{
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:10px;
+}
+.perfil-card .avatar{
+  width:48px; height:48px; border-radius:10px;
+  border:3px solid var(--borde); background:#fff; padding:6px;
+}
+
+.occhi-sep{
+  border:0; border-top:3px solid var(--borde); margin:12px 0;
+}
+
+.occhi-menu{
+  list-style:none; padding:0; margin:0 0 8px 0;
+  display:flex; flex-direction:column; gap:8px;
+}
+.occhi-menu a{
+  display:block; padding:10px 12px; text-decoration:none; color:var(--ink);
+  background:#fff; border:1px solid #ddd; border-radius:10px;
+}
+.occhi-menu a:hover{
+  border-color: var(--borde);
+}

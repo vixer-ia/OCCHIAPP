@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-protected>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OcchiApp | Operación diaria</title>
+  <link rel="stylesheet" href="Style_Od.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="left">
+        <a class="back" href="FINANZAS.html" aria-label="Regresar">
+          <img src="IMAGENES/FLECHA.png" alt="" width="28" height="28">
+        </a>
+        <h1 class="title">Operación diaria</h1>
+      </div>
+      <img class="logo" src="IMAGENES/LOGO.png" alt="OcchiApp">
+    </header>
+
+    <section class="filters-card" aria-label="Periodo de operación">
+      <div class="filter-field">
+        <label for="fechaInicio">Fecha inicial</label>
+        <input id="fechaInicio" type="date">
+      </div>
+      <div class="filter-field">
+        <label for="fechaFin">Fecha final</label>
+        <input id="fechaFin" type="date">
+      </div>
+      <button id="actualizarOD" class="btn" type="button">Actualizar</button>
+    </section>
+
+    <main class="dashboard">
+      <section class="metrics-grid" aria-label="Indicadores principales">
+        <article class="metric-card hero">
+          <span>Ingresos cobrados</span>
+          <strong id="kpiIngresos">$ 0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>Ventas registradas</span>
+          <strong id="kpiVentas">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Total vendido</span>
+          <strong id="kpiVendido">$ 0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>Adeudo abierto</span>
+          <strong id="kpiAdeudo">$ 0.00</strong>
+        </article>
+        <article class="metric-card">
+          <span>Citas</span>
+          <strong id="kpiCitas">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Entregas pendientes</span>
+          <strong id="kpiEntregas">0</strong>
+        </article>
+      </section>
+
+      <section class="grid-main">
+        <article class="card chart-card">
+          <div class="section-head">
+            <h2>Ingresos por método</h2>
+            <span id="chartMetodosTotal" class="count-pill">$ 0.00</span>
+          </div>
+          <canvas id="chartMetodos" width="420" height="260"></canvas>
+          <div id="legendMetodos" class="chart-legend"></div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="section-head">
+            <h2>Venta contra cobro</h2>
+            <span id="chartCobroTotal" class="count-pill">$ 0.00</span>
+          </div>
+          <canvas id="chartCobro" width="420" height="260"></canvas>
+          <div id="legendCobro" class="chart-legend compact"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Productos y servicios más vendidos</h2>
+            <span id="itemsCount" class="count-pill">0 items</span>
+          </div>
+          <div class="table-card top-items-table">
+            <div class="thead">
+              <div>Producto / servicio</div>
+              <div class="center">Cant.</div>
+              <div class="right">Importe</div>
+            </div>
+            <div id="topItemsBody"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Ventas recientes</h2>
+            <span id="ventasRecientesCount" class="count-pill">0 ventas</span>
+          </div>
+          <div class="table-card sales-table">
+            <div class="thead">
+              <div>Fecha</div>
+              <div>Paciente</div>
+              <div>Folio</div>
+              <div class="right">Total</div>
+              <div class="right">Adeudo</div>
+            </div>
+            <div id="ventasRecientesBody"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid-secondary">
+        <article class="card">
+          <div class="section-head">
+            <h2>Agenda y entregas</h2>
+            <span id="agendaCount" class="count-pill">0 eventos</span>
+          </div>
+          <div id="agendaBody" class="event-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <h2>Inventario a vigilar</h2>
+            <span id="inventarioCount" class="count-pill">0 piezas</span>
+          </div>
+          <div id="inventarioBody" class="watch-list"></div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer>&copy; 2025 VIXERIA</footer>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="JS_FIREBASE_CONFIG.js"></script>
+  <script src="JS_FIREBASE.js"></script>
+  <script src="JS_OD.js"></script>
+  <script src="JS_AUTH.js"></script>
+</body>
+</html>

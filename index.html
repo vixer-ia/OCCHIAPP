@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OcchiApp | Acceso privado</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="Style_HP.css" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg nav-hero navbar-dark">
+    <div class="container">
+      <span class="navbar-brand d-flex align-items-center">
+        <img src="IMAGENES/LOGO.png" alt="OcchiApp" class="logo">
+      </span>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+              aria-controls="navMain" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item ms-lg-3">
+            <button class="btn-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLogin" aria-controls="offcanvasLogin">
+              Acceso
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-12 col-lg-6">
+        <div class="glass-card p-4">
+          <h1 class="display-5 fw-bold">OcchiApp <span class="grad-text">privado</span></h1>
+          <p class="lead mb-4">
+            Sistema de trabajo para la gestion interna del consultorio: agenda,
+            expedientes, inventario y control financiero en un solo lugar.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn-cta" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasLogin">Entrar a OcchiApp</button>
+          </div>
+          <div class="hero-bullets mt-4">
+            <span>Acceso autorizado</span>
+            <span>Datos en Firebase</span>
+            <span>Uso exclusivo del consultorio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div id="carouselHome" class="carousel slide">
+          <div class="carousel-inner rounded-4 shadow-lg">
+            <div class="carousel-item active"><img src="IMAGENES/IMAG_CAR1.jpg" class="d-block w-100 car-img" alt="Consultorio oftalmologico"></div>
+            <div class="carousel-item"><img src="IMAGENES/IMAG_CAR2.jpg" class="d-block w-100 car-img" alt="Atencion a paciente"></div>
+            <div class="carousel-item"><img src="IMAGENES/IMAG_CAR3.jpg" class="d-block w-100 car-img" alt="Herramientas clinicas"></div>
+            <div class="carousel-item"><img src="IMAGENES/IMAG_CAR4.jpg" class="d-block w-100 car-img" alt="Gestion del consultorio"></div>
+            <div class="carousel-item"><img src="IMAGENES/IMAG_CAR5.jpg" class="d-block w-100 car-img" alt="Revision visual"></div>
+            <div class="carousel-item"><img src="IMAGENES/IMAG_CAR6.jpg" class="d-block w-100 car-img" alt="Registro de informacion"></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselHome" data-bs-slide="prev" aria-label="Anterior">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselHome" data-bs-slide="next" aria-label="Siguiente">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasLogin" aria-labelledby="offcanvasLoginLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold" id="offcanvasLoginLabel">Acceso a OcchiApp</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="authGroup">
+        <div class="collapse show" id="loginForm" data-bs-parent="#authGroup">
+          <div class="card glass-inner p-3">
+            <h6 class="fw-bold mb-3">Iniciar sesión</h6>
+            <input type="email" class="form-control mb-2" placeholder="Correo autorizado">
+            <input type="password" class="form-control mb-3" placeholder="Contraseña">
+            <button class="btn-pill w-100">Entrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="funciones" class="container section-pad">
+    <h2 class="text-center mb-4 fw-bold text-white">Operación del consultorio</h2>
+    <p class="text-center mb-5 muted">Módulos activos para sostener el flujo diario.</p>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-bubble">AG</div>
+          <h5>Agenda</h5>
+          <p>Registro y seguimiento de citas del consultorio.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-bubble">EX</div>
+          <h5>Expedientes</h5>
+          <p>Historia clinica y consultas organizadas por paciente.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-bubble">IN</div>
+          <h5>Inventario</h5>
+          <p>Control de productos, lineas, precios y existencias.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="icon-bubble">$</div>
+          <h5>Finanzas</h5>
+          <p>Ventas, pagos y herramientas en definicion operativa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos" class="container section-pad">
+    <h2 class="text-center mb-4 fw-bold text-white">Paneles principales</h2>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card glass-card p-3 text-center">
+          <img src="IMAGENES/Agenda_VP.png" class="img-fluid rounded-3" alt="Agenda">
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card glass-card p-3 text-center">
+          <img src="IMAGENES/Expedientes_VP.png" class="img-fluid rounded-3" alt="Expedientes">
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card glass-card p-3 text-center">
+          <img src="IMAGENES/Inventario_VP.png" class="img-fluid rounded-3" alt="Inventario">
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card glass-card p-3 text-center">
+          <img src="IMAGENES/Finanzas_VP.png" class="img-fluid rounded-3" alt="Finanzas">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer mt-5">
+    &copy; 2025 VIXERIA &middot; OcchiApp
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="JS_FIREBASE_CONFIG.js"></script>
+  <script src="JS_FIREBASE.js"></script>
+  <script src="JS_AUTH.js"></script>
+</body>
+</html>

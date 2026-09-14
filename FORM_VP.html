@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-protected>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OcchiApp | Cotización / Venta</title>
+  <link rel="stylesheet" href="Style_Form_VP.css">
+</head>
+<body data-vp-context="expediente">
+  <div class="wrap">
+    <header class="header">
+      <div class="left">
+        <a class="back" href="FINANZAS.html" title="Regresar" aria-label="Regresar">
+          <img src="IMAGENES/FLECHA.png" alt="" width="22" height="22">
+        </a>
+        <h1 class="title">Cotización / venta</h1>
+      </div>
+      <img class="logo" src="IMAGENES/LOGO.png" alt="OcchiApp">
+    </header>
+
+    <main class="layout">
+      <section class="card-occhi">
+        <div class="mode-switch" role="group" aria-label="Modo del cotizador">
+          <label class="mode-pill">
+            <input type="radio" name="vpModo" value="venta" checked>
+            <span>Venta</span>
+          </label>
+          <label class="mode-pill">
+            <input type="radio" name="vpModo" value="cotizar">
+            <span>Cotizar</span>
+          </label>
+        </div>
+
+        <section id="datosVentaPanel" class="venta-data-panel">
+          <div class="section-head">
+            <div>
+              <h2 class="card-title">Datos de la venta</h2>
+              <p class="hint">El paciente viene bloqueado desde el expediente.</p>
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div class="mb-2">
+              <label class="form-label" for="pacienteInput">Paciente</label>
+              <input id="pacienteInput" type="text" class="form-control" placeholder="Paciente" readonly>
+            </div>
+
+            <div class="grid-4 gap-12 mb-2">
+              <div>
+                <label class="form-label" for="fechaDoc">Fecha</label>
+                <input id="fechaDoc" type="date" class="form-control">
+              </div>
+              <div>
+                <label class="form-label" for="folioDoc">Orden / folio</label>
+                <input id="folioDoc" type="text" class="form-control" placeholder="Se asigna al guardar" readonly>
+              </div>
+              <div>
+                <label class="form-label" for="fechaEntrega">Posible entrega</label>
+                <input id="fechaEntrega" type="date" class="form-control">
+              </div>
+              <div>
+                <label class="form-label" for="estadoEntrega">Estado entrega</label>
+                <select id="estadoEntrega" class="form-select">
+                  <option value="pendiente">Pendiente</option>
+                  <option value="entregado">Entregado</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="body-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-title">Productos de inventario</h2>
+              <p class="hint">Solo aparecen piezas con cantidad mayor a 0.</p>
+            </div>
+          </div>
+          <div class="catalog inventory-catalog">
+            <fieldset class="catalog-card">
+              <header class="card-h">
+                <legend><h2>Armazón</h2></legend>
+                <span class="col-head">Precio</span>
+              </header>
+              <ul class="opts" id="selArmazon"></ul>
+            </fieldset>
+
+            <fieldset class="catalog-card">
+              <header class="card-h">
+                <legend><h2>Accesorios</h2></legend>
+                <span class="col-head">Precio</span>
+              </header>
+              <ul class="opts" id="selAccesorios"></ul>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="body-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-title">Servicios</h2>
+              <p class="hint">Material, tratamiento, diseño y extras se editan aquí.</p>
+            </div>
+            <button id="btnNuevoServicio" type="button" class="btn-secundario">Agregar servicio</button>
+          </div>
+
+          <form id="servicioForm" class="service-editor" hidden>
+            <input id="servicioId" type="hidden">
+            <div>
+              <label class="form-label" for="servicioCategoria">Categoría</label>
+              <select id="servicioCategoria" class="form-select">
+                <option>Material</option>
+                <option>Tratamiento</option>
+                <option value="Diseno">Diseño</option>
+                <option>Extras</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="servicioNombre">Nombre</label>
+              <input id="servicioNombre" type="text" class="form-control" placeholder="Nombre del servicio">
+            </div>
+            <div>
+              <label class="form-label" for="servicioPrecio">Precio</label>
+              <input id="servicioPrecio" type="number" min="0" step="0.01" class="form-control" placeholder="0.00">
+            </div>
+            <div class="editor-actions">
+              <button type="submit" class="btn-primario">Guardar servicio</button>
+              <button id="btnCancelarServicio" type="button" class="btn-secundario">Cancelar</button>
+            </div>
+          </form>
+
+          <div id="catalogoServicios" class="catalog"></div>
+        </section>
+
+        <section class="body-section venta-only">
+          <label class="form-label" for="notasVenta">Notas</label>
+          <textarea id="notasVenta" rows="3" class="form-control" placeholder="Opcional"></textarea>
+        </section>
+
+        <section class="body-section">
+          <div class="section-head">
+            <div>
+              <h2 class="card-title">Descuento</h2>
+              <p class="hint">Aplica de forma dinámica en cotización y venta.</p>
+            </div>
+          </div>
+          <div class="grid-2 gap-12">
+            <div>
+              <label class="form-label" for="descuentoTipo">Tipo</label>
+              <select id="descuentoTipo" class="form-select">
+                <option value="none">Sin descuento</option>
+                <option value="percent">Porcentaje</option>
+                <option value="amount">Monto fijo</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="descuentoValor">Valor</label>
+              <input id="descuentoValor" type="number" min="0" step="0.01" class="form-control" placeholder="0.00">
+            </div>
+          </div>
+        </section>
+
+        <section id="pagosPanel" class="body-section venta-only">
+          <div class="section-head">
+            <div>
+              <h2 class="card-title">Pagos</h2>
+              <p class="hint">Agrega uno o varios pagos; el resumen se actualiza al momento.</p>
+            </div>
+          </div>
+          <form id="pagoForm" class="payment-editor">
+            <div>
+              <label class="form-label" for="pagoMetodo">Método</label>
+              <select id="pagoMetodo" class="form-select">
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia</option>
+                <option value="tarjeta">Tarjeta</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="pagoMonto">Monto</label>
+              <input id="pagoMonto" type="number" min="0" step="0.01" class="form-control" placeholder="0.00">
+            </div>
+            <div class="pago-field pago-ref">
+              <label class="form-label" for="pagoReferencia">Referencia</label>
+              <input id="pagoReferencia" type="text" class="form-control" placeholder="Folio, banco o últimos 4">
+            </div>
+            <div class="pago-field pago-tarjeta">
+              <label class="form-label" for="pagoTarjetaTipo">Tipo tarjeta</label>
+              <select id="pagoTarjetaTipo" class="form-select">
+                <option value="debito">Débito</option>
+                <option value="credito">Crédito</option>
+              </select>
+            </div>
+            <div class="pago-field pago-fecha">
+              <label class="form-label" for="pagoFecha">Fecha</label>
+              <input id="pagoFecha" type="date" class="form-control">
+            </div>
+            <div class="payment-actions">
+              <button id="pagoSubmit" type="submit" class="btn-secundario">Agregar pago</button>
+            </div>
+          </form>
+          <div id="pagosLista" class="payment-list"></div>
+        </section>
+
+        <div class="actions">
+          <button id="guardarVenta" type="button" class="btn-primario venta-only">Guardar venta</button>
+          <button id="limpiarVenta" type="button" class="btn-secundario">Limpiar</button>
+          <a id="cancelarVenta" href="FINANZAS.html" class="btn-secundario">Cancelar</a>
+        </div>
+      </section>
+
+      <aside class="summary">
+        <h3 class="sum-title">Resumen</h3>
+        <div id="resumenBox"></div>
+      </aside>
+    </main>
+
+    <footer class="small muted">© 2025 VIXERIA</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="JS_FIREBASE_CONFIG.js"></script>
+  <script src="JS_FIREBASE.js"></script>
+  <script src="JS_VP.js"></script>
+  <script src="JS_AUTH.js"></script>
+</body>
+</html>
+
